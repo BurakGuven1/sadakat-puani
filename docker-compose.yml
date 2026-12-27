@@ -1,0 +1,22 @@
+services:
+  db:
+    image: gvenzl/oracle-free:23-slim-faststart
+    ports: ["1521:1521"]
+    environment:
+      ORACLE_PASSWORD: ${ORACLE_PASSWORD:-Oracle1234}
+      APP_USER: loyalty
+      APP_USER_PASSWORD: ${DB_PASSWORD:-Loyalty1234}
+      TZ: Europe/Istanbul
+    volumes:
+      - oracle-data:/opt/oracle/oradata
+      - ./db/init:/container-entrypoint-initdb.d:ro
+      - ./db/sql:/opt/loyalty/sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10m
+
+volumes:
+  oracle-data:
