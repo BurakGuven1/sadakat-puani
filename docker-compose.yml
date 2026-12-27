@@ -1,7 +1,7 @@
 services:
   db:
     image: gvenzl/oracle-free:23-slim-faststart
-    ports: ["1521:1521"]
+    ports: ["127.0.0.1:1521:1521"]
     environment:
       ORACLE_PASSWORD: ${ORACLE_PASSWORD:-Oracle1234}
       APP_USER: loyalty
