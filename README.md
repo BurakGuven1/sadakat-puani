@@ -25,5 +25,11 @@ docker compose ps
 - `db/sql` altındaki dosyalar veritabanı ilk açıldığında sırayla çalışıyor.
  
 ## Yapay zeka kullanımı
- 
-Kurulum adımlarında, Docker Compose dosyasında, `db` altındaki script'lerde ve bu README'nin taslağında Claude'dan yardım aldım.
+
+Bu projede Claude kullandım:
+
+- **Veritabanı:** Tablolar, trigger, view, örnek veri ve `pkg_loyalty` paketinin kodunu Claude ile yazdım. PL/SQL'deki functionları ve procedureleri öğrenmeye başladım.
+- **Altyapı:** Docker Compose dosyası, `db` altındaki script'ler ve ortam kurulumu.
+- **Doküman:** README taslağı.
+
+Kodu kendi ortamımda çalıştırıp denedim.
